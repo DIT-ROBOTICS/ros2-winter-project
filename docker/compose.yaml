@@ -1,0 +1,34 @@
+# The ROS 2 environment for the winter project: the same image as the ros2-basics tutorial.
+# Run in this folder:
+#   docker compose up -d --build      start it (reuses the tutorial's image if you built it)
+#   docker compose exec ros2 bash     open a terminal in it (once per terminal)
+#   docker compose stop               stop it; `docker compose start` starts it again
+name: ros2-project
+services:
+  ros2:
+    build:
+      context: .
+      args:
+        USERNAME: user
+    image: dit/ros2_tutorial:latest
+    container_name: ros2_project
+    stdin_open: true
+    tty: true
+    privileged: true
+    stop_grace_period: 1s
+
+    network_mode: host
+    working_dir: /home/user/project_ws
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0.0}
+      # Keep ROS 2 traffic inside this computer, so students in one room don't see each other's topics
+      - ROS_LOCALHOST_ONLY=1
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      # Mount X11 server
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Direct Rendering Infrastructure
+      - /dev:/dev
+      - ../project_ws:/home/user/project_ws
+    command: bash

@@ -1,0 +1,5 @@
+# Ask for the goals. The request is empty.
+---
+# The goals, in the order the turtle must visit them.
+# x and y are in meters (turtlesim's window), theta is the heading in radians.
+geometry_msgs/Pose2D[] goals
